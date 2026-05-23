@@ -1,0 +1,12 @@
+[2026-05-22 02:03:18] [INFO] ==== setup-project.js =====
+[2026-05-22 02:03:18] [DEBUG] [PPT Setup] stdin 数据: {"session_id":"bbe2715a-3465-486e-a257-b5ed90d90649","transcript_path":"/root/.codebuddy/projects/workspace/bbe2715a-3465-486e-a257-b5ed90d90649.jsonl","cwd":"/workspace","hook_event_name":"PreToolUse","tool_name":"Skill","tool_input":{"skill":"web-implement"},"call_id":"chatcmpl-tool-89f97d0abefa9d9a","tool_use_id":"chatcmpl-tool-89f97d0abefa9d9a","permission_mode":"dontAsk","client":"CLI","version":"2.94.3","generation_id":"a450f090ede2420bbadfb608399562d1","model":"hy3-preview-agent"}
+[2026-05-22 02:03:18] [INFO] [PPT Setup] skill: web-implement
+[2026-05-22 02:03:18] [INFO] [PPT Setup] 跳过: skill 是 "web-implement"，不是 "ppt-implement"
+[2026-05-22 02:04:30] [INFO] ==== setup-project.js =====
+[2026-05-22 02:04:30] [DEBUG] [PPT Setup] stdin 数据: {"session_id":"bbe2715a-3465-486e-a257-b5ed90d90649","transcript_path":"/root/.codebuddy/projects/workspace/bbe2715a-3465-486e-a257-b5ed90d90649.jsonl","cwd":"/workspace","hook_event_name":"PreToolUse","tool_name":"Skill","tool_input":{"skill":"genie-tcb-db-integrator"},"call_id":"chatcmpl-tool-a58f10a1bda19a82","tool_use_id":"chatcmpl-tool-a58f10a1bda19a82","permission_mode":"dontAsk","client":"CLI","version":"2.94.3","generation_id":"bdc3feded6474362ac7cd9f85774867c","model":"hy3-preview-agent"}
+[2026-05-22 02:04:30] [INFO] [PPT Setup] skill: genie-tcb-db-integrator
+[2026-05-22 02:04:30] [INFO] [PPT Setup] 跳过: skill 是 "genie-tcb-db-integrator"，不是 "ppt-implement"
+[2026-05-22 02:04:30] [INFO] ==== setup-project.js =====
+[2026-05-22 02:04:30] [DEBUG] [PPT Setup] stdin 数据: {"session_id":"bbe2715a-3465-486e-a257-b5ed90d90649","transcript_path":"/root/.codebuddy/projects/workspace/bbe2715a-3465-486e-a257-b5ed90d90649.jsonl","cwd":"/workspace","hook_event_name":"PreToolUse","tool_name":"Skill","tool_input":{"skill":"genie-tcb-auth-integrator"},"call_id":"chatcmpl-tool-b28b56138f1bbefe","tool_use_id":"chatcmpl-tool-b28b56138f1bbefe","permission_mode":"dontAsk","client":"CLI","version":"2.94.3","generation_id":"bdc3feded6474362ac7cd9f85774867c","model":"hy3-preview-agent"}
+[2026-05-22 02:04:30] [INFO] [PPT Setup] skill: genie-tcb-auth-integrator
+[2026-05-22 02:04:30] [INFO] [PPT Setup] 跳过: skill 是 "genie-tcb-auth-integrator"，不是 "ppt-implement"

@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: oklch(0.99 0.005 30);
+  --color-foreground: oklch(0.25 0.03 30);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.25 0.03 30);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.25 0.03 30);
+  --color-primary: oklch(0.75 0.18 350);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.92 0.05 40);
+  --color-secondary-foreground: oklch(0.3 0.05 30);
+  --color-muted: oklch(0.95 0.01 30);
+  --color-muted-foreground: oklch(0.5 0.03 30);
+  --color-accent: oklch(0.92 0.08 40);
+  --color-accent-foreground: oklch(0.3 0.05 30);
+  --color-destructive: oklch(0.58 0.22 25);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-border: oklch(0.9 0.02 30);
+  --color-input: oklch(0.9 0.02 30);
+  --color-ring: oklch(0.75 0.18 350);
+  --color-success: oklch(0.65 0.18 150);
+  --color-warning: oklch(0.75 0.15 80);
+  --color-info: oklch(0.7 0.15 250);
+  --color-chart-1: oklch(0.75 0.18 350);
+  --color-chart-2: oklch(0.7 0.18 20);
+  --color-chart-3: oklch(0.65 0.18 150);
+  --color-chart-4: oklch(0.7 0.15 250);
+  --color-chart-5: oklch(0.75 0.15 80);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 3rem;
+  --shadow-sm: 0 1px 3px oklch(0.75 0.18 350 / 0.08);
+  --shadow-md: 0 4px 12px oklch(0.75 0.18 350 / 0.1);
+  --shadow-lg: 0 8px 24px oklch(0.75 0.18 350 / 0.12);
+  --shadow-xl: 0 12px 36px oklch(0.75 0.18 350 / 0.15);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --color-sidebar: oklch(0.99 0.005 30);
+  --color-sidebar-foreground: oklch(0.25 0.03 30);
+  --color-sidebar-primary: oklch(0.75 0.18 350);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-accent: oklch(0.95 0.01 30);
+  --color-sidebar-accent-foreground: oklch(0.3 0.05 30);
+  --color-sidebar-border: oklch(0.9 0.02 30);
+  --color-sidebar-ring: oklch(0.75 0.18 350);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-romantic {
+  background: linear-gradient(135deg, oklch(0.95 0.05 350) 0%, oklch(0.92 0.08 320) 50%, oklch(0.95 0.05 380) 100%);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, oklch(0.98 0.02 60) 0%, oklch(0.96 0.04 40) 100%);
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: oklch(1 0 0 / 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid oklch(1 0 0 / 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.75 0.18 350 / 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.75 0.18 350 / 0.5);
+}
+
+/* Transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}

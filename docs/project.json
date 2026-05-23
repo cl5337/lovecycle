@@ -1,0 +1,8 @@
+{
+  "project_type": "web",
+  "sub_project_type": "",
+  "name": "恋爱全周期辅助系统",
+  "app_slug": "lovec-cycle",
+  "version_description": "生成独立HTML文件支持Pad直接预览",
+  "preview_type": "mobile"
+}

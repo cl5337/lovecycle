@@ -1,0 +1,47 @@
+[
+  {
+    "pageKey": "aqnbdj",
+    "title": "/",
+    "url": "/"
+  },
+  {
+    "pageKey": "w8ng3v",
+    "title": "/analysis",
+    "url": "/analysis"
+  },
+  {
+    "pageKey": "42lrko",
+    "title": "/auth/callback",
+    "url": "/auth/callback"
+  },
+  {
+    "pageKey": "cvubqn",
+    "title": "/dashboard",
+    "url": "/dashboard"
+  },
+  {
+    "pageKey": "mv90wk",
+    "title": "/dates",
+    "url": "/dates"
+  },
+  {
+    "pageKey": "d3xgs4",
+    "title": "/guidance",
+    "url": "/guidance"
+  },
+  {
+    "pageKey": "g98qfw",
+    "title": "/login",
+    "url": "/login"
+  },
+  {
+    "pageKey": "hwjphc",
+    "title": "/milestones",
+    "url": "/milestones"
+  },
+  {
+    "pageKey": "u8z90c",
+    "title": "/settings",
+    "url": "/settings"
+  }
+]
