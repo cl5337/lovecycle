@@ -47,7 +47,7 @@ function GuestRoute({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   return (
-    <Routes>
+    <AnimatedRoutes>
       <Route path="/" element={<GuestRoute><PageTransition transition="fade"><Index /></PageTransition></GuestRoute>} />
       <Route path="/login" element={<GuestRoute><PageTransition transition="fade"><LoginPage /></PageTransition></GuestRoute>} />
       <Route path="/auth/callback" element={<PageTransition transition="fade"><AuthCallback /></PageTransition>} />
@@ -58,7 +58,7 @@ function AppRoutes() {
       <Route path="/analysis" element={<ProtectedRoute><PageTransition transition="slide-up"><AnalysisPage /></PageTransition></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><PageTransition transition="slide-up"><SettingsPage /></PageTransition></ProtectedRoute>} />
       <Route path="*" element={<PageTransition transition="fade"><NotFound /></PageTransition>} />
-    </Routes>
+    </AnimatedRoutes>
   );
 }
 
@@ -69,9 +69,7 @@ function App() {
         <Toaster />
         <BrowserRouter>
           <AuthProvider>
-            <AnimatedRoutes>
-              <AppRoutes />
-            </AnimatedRoutes>
+            <AppRoutes />
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
