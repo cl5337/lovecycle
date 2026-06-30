@@ -17,6 +17,7 @@ interface AuthContextType {
   signInWithEmail: (email: string, code: string, verificationInfo: any) => Promise<void>
   signUpWithEmail: (email: string, code: string, verificationInfo: any) => Promise<void>
   signInWithEmailPassword: (email: string, password: string) => Promise<void>
+  signInAsDemo: (email?: string, password?: string) => Promise<void>
   resetPasswordForEmail: (email: string) => Promise<any>
   resetPasswordForOld: (oldPassword: string, newPassword: string) => Promise<void>
   signOut: () => Promise<void>
@@ -34,12 +35,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function checkUser() {
     try {
+      const demoStr = localStorage.getItem('demo_user')
+      if (demoStr) {
+        setUser(JSON.parse(demoStr))
+        setLoading(false)
+        return
+      }
       const { data, error } = await auth.getUser()
       if (error || !data?.user) {
         setUser(null)
       } else {
         const u = data.user
-        // Filter out anonymous sessions
         if (u.app_metadata?.provider === 'anonymous') {
           setUser(null)
         } else {
@@ -112,6 +118,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await checkUser()
   }
 
+  async function signInAsDemo(email?: string, password?: string) {
+    const demoUser: User = {
+      id: 'demo-user-001',
+      email: email || 'demo@lovecycle.app',
+      name: '演示用户',
+      avatar_url: '',
+      provider: 'demo',
+    }
+    localStorage.setItem('demo_user', JSON.stringify(demoUser))
+    setUser(demoUser)
+  }
+
   async function resetPasswordForEmail(email: string) {
     const { data, error } = await auth.resetPasswordForEmail(email)
     if (error) throw error
@@ -126,7 +144,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function signOut() {
-    await auth.signOut()
+    try {
+      await auth.signOut()
+    } catch (e) {}
+    localStorage.removeItem('demo_user')
     setUser(null)
   }
 
@@ -134,8 +155,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider value={{
       user, loading, signInWithGoogle,
       sendEmailCode, signInWithEmail, signUpWithEmail,
-      signInWithEmailPassword, resetPasswordForEmail,
-      resetPasswordForOld, signOut,
+      signInWithEmailPassword, signInAsDemo,
+      resetPasswordForEmail, resetPasswordForOld, signOut,
     }}>
       {children}
     </AuthContext.Provider>

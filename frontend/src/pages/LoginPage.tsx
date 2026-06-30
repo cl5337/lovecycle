@@ -8,7 +8,7 @@ type Mode = 'login' | 'register' | 'forgot' | 'login-code' | 'register-code'
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const { sendEmailCode, signInWithEmail, signUpWithEmail, signInWithEmailPassword, signInWithGoogle } = useAuth()
+  const { sendEmailCode, signInWithEmail, signUpWithEmail, signInWithEmailPassword, signInWithGoogle, signInAsDemo } = useAuth()
   const [mode, setMode] = useState<Mode>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -62,6 +62,15 @@ export default function LoginPage() {
     finally { setLoading(false) }
   }
 
+  async function handleDemoLogin() {
+    setLoading(true); setError('')
+    try {
+      await signInAsDemo()
+      navigate('/dashboard')
+    } catch (err: any) { setError(err.message || '试用登录失败') }
+    finally { setLoading(false) }
+  }
+
   const isCodeMode = mode === 'login-code' || mode === 'register-code'
   const isInitialMode = mode === 'login' || mode === 'register' || mode === 'forgot'
 
@@ -89,6 +98,20 @@ export default function LoginPage() {
           {/* Error/Success */}
           {error && <div className="bg-destructive/10 text-destructive px-4 py-3 rounded-xl mb-6 text-sm">{error}</div>}
           {success && <div className="bg-success/10 text-success px-4 py-3 rounded-xl mb-6 text-sm">{success}</div>}
+
+          {/* Demo Login */}
+          {isInitialMode && mode === 'login' && (
+            <>
+              <button onClick={handleDemoLogin} disabled={loading}
+                className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-accent text-primary-foreground px-6 py-3 rounded-xl hover:shadow-lg transition-all cursor-pointer disabled:opacity-50 mb-6">
+                🎯 试用体验（无需注册）
+              </button>
+              <div className="relative mb-6">
+                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border"></div></div>
+                <div className="relative flex justify-center text-sm"><span className="px-4 bg-card text-muted-foreground">或使用其他方式登录</span></div>
+              </div>
+            </>
+          )}
 
           {/* Google Login */}
           {isInitialMode && (
