@@ -45,23 +45,6 @@ function GuestRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-function AppRoutes() {
-  return (
-    <Routes>
-      <Route path="/" element={<GuestRoute><PageTransition transition="fade"><Index /></PageTransition></GuestRoute>} />
-      <Route path="/login" element={<GuestRoute><PageTransition transition="fade"><LoginPage /></PageTransition></GuestRoute>} />
-      <Route path="/auth/callback" element={<PageTransition transition="fade"><AuthCallback /></PageTransition>} />
-      <Route path="/dashboard" element={<ProtectedRoute><PageTransition transition="slide-up"><Dashboard /></PageTransition></ProtectedRoute>} />
-      <Route path="/dates" element={<ProtectedRoute><PageTransition transition="slide-up"><DatesPage /></PageTransition></ProtectedRoute>} />
-      <Route path="/guidance" element={<ProtectedRoute><PageTransition transition="slide-up"><GuidancePage /></PageTransition></ProtectedRoute>} />
-      <Route path="/milestones" element={<ProtectedRoute><PageTransition transition="slide-up"><MilestonesPage /></PageTransition></ProtectedRoute>} />
-      <Route path="/analysis" element={<ProtectedRoute><PageTransition transition="slide-up"><AnalysisPage /></PageTransition></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute><PageTransition transition="slide-up"><SettingsPage /></PageTransition></ProtectedRoute>} />
-      <Route path="*" element={<PageTransition transition="fade"><NotFound /></PageTransition>} />
-    </Routes>
-  );
-}
-
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -70,7 +53,16 @@ function App() {
         <BrowserRouter>
           <AuthProvider>
             <AnimatedRoutes>
-              <AppRoutes />
+              <Route path="/" element={<GuestRoute><PageTransition transition="fade"><Index /></PageTransition></GuestRoute>} />
+              <Route path="/login" element={<GuestRoute><PageTransition transition="fade"><LoginPage /></PageTransition></GuestRoute>} />
+              <Route path="/auth/callback" element={<PageTransition transition="fade"><AuthCallback /></PageTransition>} />
+              <Route path="/dashboard" element={<ProtectedRoute><PageTransition transition="slide-up"><Dashboard /></PageTransition></ProtectedRoute>} />
+              <Route path="/dates" element={<ProtectedRoute><PageTransition transition="slide-up"><DatesPage /></PageTransition></ProtectedRoute>} />
+              <Route path="/guidance" element={<ProtectedRoute><PageTransition transition="slide-up"><GuidancePage /></PageTransition></ProtectedRoute>} />
+              <Route path="/milestones" element={<ProtectedRoute><PageTransition transition="slide-up"><MilestonesPage /></PageTransition></ProtectedRoute>} />
+              <Route path="/analysis" element={<ProtectedRoute><PageTransition transition="slide-up"><AnalysisPage /></PageTransition></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute><PageTransition transition="slide-up"><SettingsPage /></PageTransition></ProtectedRoute>} />
+              <Route path="*" element={<PageTransition transition="fade"><NotFound /></PageTransition>} />
             </AnimatedRoutes>
           </AuthProvider>
         </BrowserRouter>
